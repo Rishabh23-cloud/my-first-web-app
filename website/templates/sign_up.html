@@ -1,0 +1,42 @@
+{% extends "base.html" %} {% block title %}Sign Up{% endblock%} {% block content
+%}
+
+<div class="card shadow-lg my-5 mx-auto w-50 text-center rounded" style="max-width: 600px;">
+    <div class="card-body p-5">
+
+        <h1 class="card-title text-center mb-5 fw-bold display-4">Sign Up</h1>
+        
+        
+        <form method="POST" class="row g-2">
+            <div class="form-floating mb-3">
+                <input type="email" name="email" class="form-control" id="email" placeholder="Enter email">
+                <label for="email">Email address</label>
+            </div>
+            <div class="form-floating mb-3">
+                <input type="text" name="firstName" class="form-control" id="firstName" placeholder="Enter First Name">
+                <label for="firstName">First Name</label>
+            </div>
+            <div class="form-floating mb-3">
+                <input type="password" name="password1" class="form-control" id="password1" placeholder="New Password">
+                <label for="password1">New Password</label>
+            </div>
+            <div class="form-floating mb-3">
+                <input type="password" name="password2" class="form-control" id="password2" placeholder="Confirm Password">
+                <label for="fpassword2">Confirm Password</label>
+            </div>
+            <div class="d-grid gap-2 mx-auto">
+                <button type="submit" class="btn btn-primary btn-lg rounded-pill">Sign Up</button>
+            </div>
+        </form>
+
+        <p class="text-center mt-3">
+            Already have an account? <a href="/login">Login</a>
+        </p>
+
+    </div>
+</div>
+
+
+{% endblock %}
+
+

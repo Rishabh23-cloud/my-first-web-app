@@ -1,0 +1,20 @@
+# Ignore virtual environment
+myvenv/
+
+# Ignore macOS system files
+.DS_Store
+
+# Ignore Python cache files
+__pycache__/
+*.pyc
+*.pyo
+
+# Ignore Flask/Django instance folder (if contains secrets)
+instance/databse.db
+
+# Ignore environment variables
+.env
+
+# Optional: ignore IDE/editor configs
+.vscode/
+.idea/

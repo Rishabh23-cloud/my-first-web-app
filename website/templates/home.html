@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<h1 class="text-center my-4">Notes</h1>
+
+<!-- Display Notes -->
+<div class="container mb-4">
+    {% for note in notes %}
+    <div class="card mb-2">
+        <div class="card-header d-flex justify-content-between">
+            <!--<small>#{{ loop.index }}</small> --> <!-- Using loop.index to get the 1-based index -->
+            <form action="{{ url_for('url_views.close_note', note_id=note.note.id) }}" method="POST" class="ms-1">
+                <button type="submit" class="btn btn-outline-danger btn-sm p-1 w-auto rounded-circle">X</button>
+            </form>
+            <small class="text-muted ms-auto">{{ note.time_text }}</small>
+        </div>
+        <!-- Close Button -->
+
+        <div class="card-body fw-bold" style="font-style: italic; background-color: hsl(340, 2%, 76%);">
+            {{ note.note.data }} <!-- <-- Corrected this line to use 'note.note' instead of 'note' -->
+        </div>
+
+    </div>
+    {% endfor %}
+</div>
+
+<!-- Add Note Form -->
+<form method="POST" class="mb-4">
+    <div class="mb-3">
+        <textarea name="note" id="note" class="form-control" placeholder="Enter your note here..." required></textarea>
+    </div>
+    <div class="text-center">
+        <button type="submit" class="btn btn-primary">Add Note</button>
+    </div>
+</form>
+{% endblock %}
